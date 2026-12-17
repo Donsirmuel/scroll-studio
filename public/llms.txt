@@ -1,0 +1,26 @@
+# ScrollStudio
+
+> Website walkthrough video and full-page screenshot studio with section-level pacing, easing curves, pause holds, and Live Reveal animation preservation.
+
+## Summary
+ScrollStudio lets designers, founders, and developers turn any accessible public URL into a smooth H.264 MP4 walkthrough video or crisp PNG/JPEG screenshot without recording awkward manual mouse drags or editing timelines afterward.
+
+## Core Capabilities
+- **Automatic Section Detection & Manual Selection:** Inspects public websites in real headless Chromium, detects semantic sections, and supports interactive DOM element picking and custom region drawing.
+- **Granular Scroll Choreography:** Set global or per-section scroll speed (`px/s`), easing curves, pause holds, step-and-hold cadence, section reordering, skipping, and reverse passes.
+- **Live Reveal Animation Preservation:** Promotes lazy-loaded images directly in the DOM without pre-scrolling away from `y = 0`, then paces frame capture against real wall-clock FPS intervals so `IntersectionObserver`, AOS, Framer Motion `whileInView`, and GSAP `ScrollTrigger` animations play naturally on camera.
+- **Responsive Viewport Framing:** Preview and record in Desktop (`1440x900`), Laptop (`1280x800`), Tablet (`768x1024`), Mobile (`390x844`), or custom dimensions.
+- **Exports & Local Library:** Encodes 24, 30, or 60 fps H.264 MP4 clips (1080p, 720p, vertical 9:16, or match viewport) plus lossless PNG and adjustable JPEG stills, saved locally in the browser via IndexedDB.
+
+## How It Works
+1. Open Studio and enter any public HTTP/HTTPS URL.
+2. Select, reorder, or customize sections and pacing presets.
+3. Preview the scroll cadence live or record and download the MP4 / full-page screenshot.
+
+## Frequently Asked Questions
+- **How does ScrollStudio keep scroll-triggered animations intact during recording?**
+  In default Live Reveal mode, lazy assets are promoted in place without pre-scrolling off-camera, and frame capture advances in real time so reveal animations trigger and finish inside the recorded video.
+- **Can I adjust pacing per section?**
+  Yes. Each detected or manually drawn section supports independent speed multipliers, pauses, easing, direction, and inclusion.
+- **Where are projects and captures stored?**
+  Projects, defaults, screenshots, and MP4 exports stay saved locally in the user's browser via IndexedDB.

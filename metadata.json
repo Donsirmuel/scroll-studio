@@ -1,0 +1,6 @@
+{
+  "name": "ScrollStudio",
+  "description": "Precision website scrolling video and full-page screenshot studio with automatic DOM section detection, custom pacing curves, and Playwright/FFmpeg capture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --ss-canvas: #F4F1EA;
+    --ss-paper: #FFFDF9;
+    --ss-well: #EFECE3;
+    --ss-border: #E6E0D4;
+    --ss-ink: #161412;
+    --ss-muted: #575148;
+    --ss-accent: #C83E22;
+    --ss-accent-hover: #AE3218;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #F4F1EA;
+    color: #161412;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm, unobtrusive editorial studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CFC1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8AF9F;
+}
+
+/* Custom range input styling in terracotta vermilion */
+input[type="range"] {
+  accent-color: #C83E22;
+}
+
+/* Clear WCAG-compliant keyboard focus indicator across all interactive controls */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #C83E22;
+  outline-offset: 2px;
+}
+
+/* Studio Video Assembly & Capture Stage animations (compositor-only transform/opacity) */
+@keyframes ss-reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ss-frame-conveyor {
+  0% {
+    transform: translate3d(-18px, 0, 0) scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(54px, 0, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes ss-scan-sweep {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, 56px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ss-page-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -34px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ss-cadence-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.ss-reel-spin {
+  animation: ss-reel-spin 4s linear infinite;
+}
+
+.ss-frame-conveyor {
+  animation: ss-frame-conveyor 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ss-scan-sweep {
+  animation: ss-scan-sweep 2.2s ease-in-out infinite;
+}
+
+.ss-page-glide {
+  animation: ss-page-glide 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ss-cadence-bar {
+  animation: ss-cadence-bar 1.1s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
